@@ -1,0 +1,6 @@
+.env
+*.env
+.idea
+venv310
+.pytest_cache
+__pycache__
