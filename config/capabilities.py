@@ -25,6 +25,7 @@ class Capabilities:
 
     CI_CAPABILITIES = {
         **EMULATOR_CAPABILITIES,
+        "ignoreHiddenApiPolicyError": True,
         "adbExecTimeout": 120000,
         "newCommandTimeout": 180
     }
