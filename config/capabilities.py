@@ -24,8 +24,16 @@ class Capabilities:
     )
 
     CI_CAPABILITIES = {
-        **EMULATOR_CAPABILITIES,
+        "platformName": "Android",
+        "automationName": "uiautomator2",
+        "deviceName": "Android Emulator",
+        "appPackage": "app.gymfinder.familylinck.dev",
+        "appActivity": ".MainActivity",
+
         "ignoreHiddenApiPolicyError": True,
-        "adbExecTimeout": 120000,
-        "newCommandTimeout": 180
+
+        "uiautomator2ServerInstallTimeout": 120000,
+
+        "language": "en",
+        "locale": "US"
     }
