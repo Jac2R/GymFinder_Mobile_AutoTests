@@ -22,3 +22,9 @@ class Capabilities:
         language='en',
         locale='US'
     )
+
+    CI_CAPABILITIES = {
+        **EMULATOR_CAPABILITIES,
+        "adbExecTimeout": 120000,
+        "newCommandTimeout": 180
+    }

@@ -23,7 +23,10 @@ app_path = str(
 
 print(f"\nAPK FILE: {app_path}\n")
 
-capabilities = dict(Capabilities.EMULATOR_CAPABILITIES)
+if os.getenv("CI") == "true":
+    capabilities = dict(Capabilities.CI_CAPABILITIES)
+else:
+    capabilities = dict(Capabilities.EMULATOR_CAPABILITIES)
 
 capabilities["app"] = app_path
 
