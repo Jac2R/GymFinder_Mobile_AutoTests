@@ -18,6 +18,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Verify APK files
+        run: |
+          ls -lh resources/app
+          file resources/app/*.apk
 
       - name: Setup Python
         uses: actions/setup-python@v5
