@@ -12,8 +12,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  setup-check:
+  emulator-check:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,17 +37,21 @@ jobs:
       - name: Show Java version
         run: java -version
 
-      - name: Show Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Show installed Appium client
-        run: |
-          pip show Appium-Python-Client
+
+      - name: Start Android Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_7
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            adb devices
+            adb shell getprop ro.build.version.release
+            adb shell getprop ro.product.model
