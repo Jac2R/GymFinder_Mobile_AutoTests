@@ -36,6 +36,11 @@ jobs:
       - name: Show Java version
         run: java -version
 
+      - name: Show Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+
 
       - name: Install dependencies
         run: |
