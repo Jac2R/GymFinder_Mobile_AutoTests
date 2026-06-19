@@ -1,5 +1,9 @@
 name: Android Tests
 
+env:
+  TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
+  TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+
 on:
   push:
     branches:
