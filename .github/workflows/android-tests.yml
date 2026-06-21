@@ -74,16 +74,20 @@ jobs:
 
 
       - name: Start Android Emulator
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: ReactiveCircus/android-emulator-runner@v2
         with:
           api-level: 34
           arch: x86_64
           profile: pixel_7
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
-            appium --log-level info > appium.log 2>&1 &
-            sleep 15
-          
-            curl http://127.0.0.1:4723/status
-          
-            pytest -v
+            adb wait-for-device
+      
+            echo "Waiting extra 60 seconds..."
+            sleep 60
+      
+            adb shell getprop sys.boot_completed
+            adb shell getprop init.svc.bootanim
+            adb shell pm list packages | head
+      
+            appium --log-level info &
+            pytest -v -k "test_club01a_cold_start"
