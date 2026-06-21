@@ -4,6 +4,9 @@ from config.config import CLIENT_EMAIL, CLIENT_PASSWORD
 from time import sleep
 
 
+def test_open_app(driver):
+    assert driver.current_package == "app.gymfinder.familylinck.dev"
+
 def test_club01a_cold_start(driver):
     page_clubs = PageClubs(driver)
     assert page_clubs.page_is_opened(), \
