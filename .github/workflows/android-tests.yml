@@ -61,18 +61,6 @@ jobs:
           appium --version
 
 
-      - name: Wait Android framework
-        run: |
-          adb wait-for-device
-      
-          echo "Waiting extra 60 seconds..."
-          sleep 60
-      
-          adb shell getprop sys.boot_completed
-          adb shell getprop init.svc.bootanim
-          adb shell pm list packages | head
-
-
       - name: Start Android Emulator
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
