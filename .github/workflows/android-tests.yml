@@ -79,7 +79,7 @@ jobs:
       
             appium --log-level debug > appium.log 2>&1 &
             sleep 20
-            pytest -s -v -k "test_open_app" || true
+            pytest -s -v -k "test_open_app"
 
             echo "========== APPIUM LOG =========="
             cat appium.log
