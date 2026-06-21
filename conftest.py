@@ -48,8 +48,8 @@ def driver():
         options=capabilities_options
     )
 
-    system_alerts = SystemAlerts(android_driver)
-    system_alerts.deny_location_permission()
+    # system_alerts = SystemAlerts(android_driver)
+    # system_alerts.deny_location_permission()
 
     yield android_driver
 

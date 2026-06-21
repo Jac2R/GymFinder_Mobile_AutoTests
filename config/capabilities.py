@@ -7,6 +7,7 @@ class Capabilities:
         "appPackage": "app.gymfinder.familylinck.dev",
         "appActivity": ".MainActivity",
         # "autoGrantPermissions": True,
+        "appWaitActivity": "*",
         "adbExecTimeout": 60000,
         "language": "en",
         "locale": "US"

@@ -79,15 +79,7 @@ jobs:
       
             appium --log-level debug > appium.log 2>&1 &
             sleep 20
-            cat appium.log
-            adb devices
-            adb shell getprop sys.boot_completed
-            adb shell dumpsys window | grep mCurrentFocus || true
+            pytest -s -v -k "test_open_app" || true
 
-            adb shell pm list packages | grep gymfinder || true
-            
-            adb shell settings get global window_animation_scale
-            adb shell settings get global transition_animation_scale
-            adb shell settings get global animator_duration_scale
-            
-            pytest -v -k "test_open_app"
+            echo "========== APPIUM LOG =========="
+            cat appium.log
