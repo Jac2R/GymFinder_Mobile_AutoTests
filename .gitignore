@@ -4,3 +4,5 @@
 venv310
 .pytest_cache
 __pycache__
+
+resources/app/GymFinder_client_v0.260330_build-B.apk
