@@ -43,7 +43,7 @@ jobs:
         run: |
           ls -lh resources/app
           file resources/app/*.apk
-          test -n "$(find ${{ github.workspace }}/resources/app -name '*.apk' | head -1)" || { echo "APK not found"; exit 1; }
+          test -n "$(find resources/app -name '*.apk' | head -1)" || { echo "APK not found"; exit 1; }
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -111,7 +111,7 @@ jobs:
             
             pwd
             ls -la resources/app
-            APK=$(find ${{ github.workspace }}/resources/app -name "*.apk" | head -n 1)
+            APK=$(find resources/app -name "*.apk" | head -n 1)
             if [ -z "$APK" ]; then echo "APK not found"; exit 1; fi
             echo "Installing APK manually: $APK"
 
