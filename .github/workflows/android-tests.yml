@@ -85,7 +85,7 @@ jobs:
             -gpu swiftshader_indirect
             -noaudio
             -no-boot-anim
-            -accel hvf
+            -accel on
 
           disable-animations: true
 
