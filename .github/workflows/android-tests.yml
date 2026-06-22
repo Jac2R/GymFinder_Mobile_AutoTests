@@ -79,6 +79,9 @@ jobs:
       
             appium --log-level debug > appium.log 2>&1 &
             sleep 20
+            
+            adb shell df -h
+            adb shell getprop ro.product.cpu.abi
             pytest -s -v -k "test_open_app"
 
             echo "========== APPIUM LOG =========="

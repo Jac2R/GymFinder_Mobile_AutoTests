@@ -31,10 +31,11 @@ class Capabilities:
         "deviceName": "Android Emulator",
         "appPackage": "app.gymfinder.familylinck.dev",
         "appActivity": ".MainActivity",
-
+        "appWaitActivity": "*",
         "ignoreHiddenApiPolicyError": True,
-
-        "uiautomator2ServerInstallTimeout": 120000,
+        "adbExecTimeout": 300000,
+        "androidInstallTimeout": 300000,
+        "uiautomator2ServerInstallTimeout": 300000,
 
         "language": "en",
         "locale": "US"
