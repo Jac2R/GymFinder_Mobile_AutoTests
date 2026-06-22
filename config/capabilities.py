@@ -30,10 +30,11 @@ class Capabilities:
         "automationName": "uiautomator2",
         "deviceName": "Android Emulator",
         "appPackage": "app.gymfinder.familylinck.dev",
+        "autoGrantPermissions": True,
         "appActivity": ".MainActivity",
         "appWaitActivity": "*",
         "ignoreHiddenApiPolicyError": True,
-        "adbExecTimeout": 300000,
+        "adbExecTimeout": 600000,
         "androidInstallTimeout": 300000,
         "uiautomator2ServerInstallTimeout": 300000,
 

@@ -7,6 +7,9 @@ env:
   ANDROID_TARGET: google_apis
   ANDROID_ARCH: x86_64
   ANDROID_PROFILE: pixel_7
+  ANDROID_CORES: 4
+  ANDROID_RAM-SIZE: 4096
+  ANDROID_HEAP-SIZE: 512
 
 on:
   push:
@@ -17,7 +20,7 @@ on:
 
 jobs:
   emulator-check:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
@@ -72,6 +75,10 @@ jobs:
           target: ${{ env.ANDROID_TARGET }}
           arch: ${{ env.ANDROID_ARCH }}
           profile: ${{ env.ANDROID_PROFILE }}
+          cores: ${{ env.ANDROID_CORES }}
+          ram-size: ${{ env.ANDROID_RAM-SIZE }}
+          heap-size: ${{ env.ANDROID_HEAP-SIZE }}
+          emulator-boot-timeout: 900
 
           emulator-options: >
             -no-window
@@ -83,6 +90,7 @@ jobs:
 
           script: |
             adb wait-for-device
+            adb shell locksettings set-disabled true
       
             echo "Waiting extra 60 seconds..."
             sleep 60
@@ -101,11 +109,11 @@ jobs:
             adb shell dumpsys package app.gymfinder.familylinck.dev | head -50 || true
       
             appium --log-level debug > appium.log 2>&1 &
-            sleep 20
+            timeout 60 bash -c 'while ! curl -s http://localhost:4723/wd/hub/status > /dev/null; do sleep 2; done'
             
             adb shell df -h
             adb shell getprop ro.product.cpu.abi
-            pytest -s -v -k "test_open_app" || true
+            pytest -s -v -k "test_open_app"
 
             echo "========== APPIUM LOG =========="
             cat appium.log
