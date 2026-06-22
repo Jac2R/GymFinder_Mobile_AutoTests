@@ -4,8 +4,8 @@ env:
   TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
   TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
   ANDROID_API_LEVEL: 34
-  ANDROID_TARGET: google_apis
-  ANDROID_ARCH: arm64-v8a
+  ANDROID_TARGET: google_apis_playstore
+  ANDROID_ARCH: x86_64
   ANDROID_PROFILE: pixel_7
   ANDROID_CORES: 4
   ANDROID_RAM-SIZE: 4096
