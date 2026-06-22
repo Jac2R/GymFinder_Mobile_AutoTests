@@ -106,7 +106,7 @@ jobs:
             
             pwd
             ls -la resources/app
-            if [ -z "$APK" ]; then echo "APK not found"; exit 1; fi
+
             APK=$(ls resources/app/*.apk 2>/dev/null | head -1)
             
             echo "Installing APK manually: $APK"
