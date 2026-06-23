@@ -25,6 +25,22 @@ ___
 
 ---
 
+## Содержание
+
+* [Описание проекта | Project Description](#описание-проекта--project-description)
+  * [Объект тестирования | Tested Object](#объект-тестирования--tested-object)
+* [Требования к запуску тестов | Requirements](#требования-к-запуску-тестов--requirements)
+* [Подготовка устройства | Device Setup](#подготовка-устройства--device-setup)
+* [Технологии | Tech Stack](#технологии--tech-stack)
+* [Как запустить автотесты | How to Run Tests](#как-запустить-автотесты--how-to-run-tests)
+  * [Локальная установка проекта | Local Installation Guide](#локальная-установка-проекта--local-installation-guide)
+* [Тестовая документация | Test Documentation](#тестовая-документация--test-documentation)
+  * [Тест-кейсы | Test Cases](#тест-кейсы--test-cases)
+* [Allure Report](#allure-report)
+
+---
+
+
 ## Требования к запуску тестов | Requirements:
 
 * Python 3.10
@@ -41,6 +57,18 @@ ___
 - и реализация локальной установки тестов через Docker.
 ---
 
+## Технологии | Tech Stack
+
+Проект реализован с использованием следующих инструментов:
+
+* Python 3.10
+* PyTest 9.0.3
+* Appium 3.3.0 и выше
+* Selenium WebDriver 4.44.0
+
+Необходимые версии модулей для установки указаны в файле проекта [requirements.txt](requirements.txt )
+
+---
 
 ## Подготовка устройства | Device Setup
 
@@ -65,36 +93,6 @@ ___
 2. Если устройство не найдено, запуск выполняется на Android-эмуляторе.
 
 > Если физическое устройство не подключено, для запуска тестов должен быть заранее запущен Android-эмулятор.
----
-
-## Содержание
-
-## Содержание
-
-* [Описание проекта | Project Description](#описание-проекта--project-description)
-  * [Объект тестирования | Tested Object](#объект-тестирования--tested-object)
-* [Требования к запуску тестов | Requirements](#требования-к-запуску-тестов--requirements)
-* [Подготовка устройства | Device Setup](#подготовка-устройства--device-setup)
-* [Технологии | Tech Stack](#технологии--tech-stack)
-* [Как запустить автотесты | How to Run Tests](#как-запустить-автотесты--how-to-run-tests)
-  * [Локальная установка проекта | Local Installation Guide](#локальная-установка-проекта--local-installation-guide)
-* [Тестовая документация | Test Documentation](#тестовая-документация--test-documentation)
-  * [Тест-кейсы | Test Cases](#тест-кейсы--test-cases)
-* [Allure Report](#allure-report)
-
-
----
-
-## Технологии | Tech Stack
-
-Проект реализован с использованием следующих инструментов:
-
-* Python 3.10
-* PyTest 9.0.3
-* Appium 3.3.0 и выше
-* Selenium WebDriver 4.44.0
-
-Необходимые версии модулей для установки указаны в файле проекта [requirements.txt](requirements.txt )
 
 ---
 
