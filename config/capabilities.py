@@ -6,10 +6,8 @@ class Capabilities:
         "deviceName": "Android Emulator",
         "appPackage": "app.gymfinder.familylinck.dev",
         "appActivity": ".MainActivity",
-        # "autoGrantPermissions": True,
-        "ignoreHiddenApiPolicyError": True,
-        "appWaitActivity": "*",
-        "adbExecTimeout": 60000,
+        "autoGrantPermissions": True,
+        # "adbExecTimeout": 60000,
         "language": "en",
         "locale": "US"
     }
@@ -20,24 +18,24 @@ class Capabilities:
         deviceName='Android',
         appPackage='app.gymfinder.familylinck.dev',
         appActivity='.MainActivity',
-        autoGrantPermissions=True,
+        autoGrantPermissions=False,
         language='en',
         locale='US'
     )
 
-    CI_CAPABILITIES = {
-        "platformName": "Android",
-        "automationName": "uiautomator2",
-        "deviceName": "Android Emulator",
-        "appPackage": "app.gymfinder.familylinck.dev",
-        "autoGrantPermissions": True,
-        "appActivity": ".MainActivity",
-        "appWaitActivity": "*",
-        "ignoreHiddenApiPolicyError": True,
-        "adbExecTimeout": 600000,
-        "androidInstallTimeout": 300000,
-        "uiautomator2ServerInstallTimeout": 300000,
-
-        "language": "en",
-        "locale": "US"
-    }
+    # CI_CAPABILITIES = {
+    #     "platformName": "Android",
+    #     "automationName": "uiautomator2",
+    #     "deviceName": "Android Emulator",
+    #     "appPackage": "app.gymfinder.familylinck.dev",
+    #     "autoGrantPermissions": True,
+    #     "appActivity": ".MainActivity",
+    #     # "appWaitActivity": "*",
+    #     # "ignoreHiddenApiPolicyError": True,
+    #     "adbExecTimeout": 600000,
+    #     "androidInstallTimeout": 300000,
+    #     "uiautomator2ServerInstallTimeout": 300000,
+    #
+    #     "language": "en",
+    #     "locale": "US"
+    # }
