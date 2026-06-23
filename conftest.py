@@ -28,7 +28,9 @@ if os.getenv("CI") == "true":
 else:
     capabilities = dict(Capabilities.EMULATOR_CAPABILITIES)
 
-capabilities["app"] = app_path
+# capabilities["app"] = app_path
+if os.getenv("CI") != "true":
+    capabilities["app"] = app_path
 
 capabilities_options = UiAutomator2Options().load_capabilities(capabilities)
 

@@ -3,13 +3,13 @@ name: Android Tests
 env:
   TEST_EMAIL: ${{ secrets.TEST_EMAIL }}
   TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
-  ANDROID_API_LEVEL: 34
-  ANDROID_TARGET: google_apis_playstore
+  ANDROID_API_LEVEL: 33
+  ANDROID_TARGET: google_apis
   ANDROID_ARCH: x86_64
-  ANDROID_PROFILE: pixel_7
-  ANDROID_CORES: 4
-  ANDROID_RAM-SIZE: 4096
-  ANDROID_HEAP-SIZE: 512
+  ANDROID_PROFILE: pixel_6
+  ANDROID_CORES: 2
+  ANDROID_RAM_SIZE: 3072
+  ANDROID_HEAP_SIZE: 512
 
 on:
   push:
@@ -83,15 +83,17 @@ jobs:
           arch: ${{ env.ANDROID_ARCH }}
           profile: ${{ env.ANDROID_PROFILE }}
           cores: ${{ env.ANDROID_CORES }}
-          ram-size: ${{ env.ANDROID_RAM-SIZE }}
-          heap-size: ${{ env.ANDROID_HEAP-SIZE }}
+          ram-size: ${{ env.ANDROID_RAM_SIZE }}
+          heap-size: ${{ env.ANDROID_HEAP_SIZE }}
           emulator-boot-timeout: 400
 
           emulator-options: >
             -no-window
-            -gpu swiftshader_indirect
             -noaudio
             -no-boot-anim
+            -no-snapshot
+            -no-metrics
+            -gpu swiftshader_indirect
 
           disable-animations: true
 
@@ -122,7 +124,8 @@ jobs:
             adb shell df -h
             adb shell getprop ro.product.cpu.abi
             pytest -s -v -k "test_open_app"
-
+            
+            sleep 15
             echo "========== APPIUM LOG =========="
             cat appium.log
 
