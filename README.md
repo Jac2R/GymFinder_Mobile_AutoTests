@@ -108,20 +108,20 @@
 находится тут(в разработке).
 
 1. Клонируй репозиторий с проектом в свою любимую папку с проектами:
-    > git clone git@github.com:Jac2R/GymFinder_Mobile_AutoTests.git
+```git clone git@github.com:Jac2R/GymFinder_Mobile_AutoTests.git```
 
 2. Установи модули, использовав команду:
-    > pip install -r requirements.txt
+```pip install -r requirements.txt```
 
 3. Запусти тесты:
-    > pytest -s -v
+```pytest -s -v```
 
 [//]: # (5. Запусти Allure report:)
 
-[//]: # (    > pytest --alluredir=allure-results)
+[//]: # (```pytest --alluredir=allure-results```)
 
 [//]: # ()
-[//]: # (    > allure serve allure-results)
+[//]: # (```allure serve allure-results```)
 
 ---
 
